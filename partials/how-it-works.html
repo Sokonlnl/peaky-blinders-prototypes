@@ -1,0 +1,45 @@
+<!-- @if layout=scroll -->
+    <section class="how" id="how-it-works" aria-labelledby="how-title">
+      <h2 class="how-title" id="how-title">How it works</h2>
+      <div class="how-scene">
+        <div class="how-backdrop" aria-hidden="true">
+          <div class="how-art"><canvas class="how-reveal"></canvas></div>
+        </div>
+<!-- @endif -->
+<!-- @if layout=cards -->
+      <section class="how how--cards" id="how-it-works" aria-labelledby="how-title" inert>
+        <h2 class="how-title" id="how-title">How it works</h2>
+        <div class="how-scene">
+<!-- @endif -->
+        <ol class="how-steps" role="list">
+          <li class="how-step">
+            <div class="step">
+              <h3>Free to join</h3>
+              <p>Sign in with email, Google, Apple or Telegram. Your pass is issued instantly with a +100 XP welcome reward.</p>
+            </div>
+          </li>
+          <li class="how-step">
+            <div class="step">
+              <h3>Earn XP for<br>being a fan</h3>
+              <p>Daily visits, trivia, mini-games, sharing your pass, venue check-ins and live events all count.</p>
+            </div>
+          </li>
+          <li class="how-step">
+            <div class="step">
+              <h3>Unlock exclusive<br>rewards</h3>
+              <p>Level up for early access, limited drops, set visits, premieres and signed props. Status you can’t buy.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+<!-- @if layout=cards -->
+        <div class="how-controls" role="group" aria-label="How it works steps">
+          <button type="button" data-step="-1" aria-label="Previous step">‹</button>
+          <span class="how-count" aria-live="polite"></span>
+          <button type="button" data-step="1" aria-label="Next step">›</button>
+        </div>
+      </section>
+<!-- @endif -->
+<!-- @if layout=scroll -->
+    </section>
+<!-- @endif -->

@@ -1,0 +1,72 @@
+<!-- @if track=yes -->
+  <div class="intro-track">
+<!-- @endif -->
+  <div class="stage" id="stage"<!-- @if emphasis=yes --> data-emphasis="balanced"<!-- @endif -->>
+    <div class="atmosphere" aria-hidden="true">
+      <canvas class="backdrop"></canvas>
+      <div class="amber-halo"></div>
+      <svg class="stars" viewBox="0 0 1641 1219" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="star-halo">
+            <stop offset="0" stop-color="#ffd393" stop-opacity=".67"/>
+            <stop offset=".35" stop-color="#f8c37f" stop-opacity=".3"/>
+            <stop offset="1" stop-color="#ffca80" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <g class="stars-layer" data-depth="near"></g>
+        <g class="stars-layer" data-depth="middle"></g>
+        <g class="stars-layer" data-depth="far"></g>
+      </svg>
+    </div>
+
+    <section class="hero" aria-labelledby="hero-title">
+<!-- @if intro=wordmark -->
+      <h1 class="wordmark" id="hero-title" aria-label="Peaky Blinders">
+        <canvas class="wordmark-ink" aria-hidden="true"></canvas>
+        <img class="wordmark-face" src="/src/assets/wordmark.svg" width="999" height="751" alt="">
+        <canvas class="wordmark-grain" aria-hidden="true"></canvas>
+      </h1>
+<!-- @endif -->
+<!-- @if pass=card -->
+<!-- @include partials/pass.html shape=card -->
+<!-- @endif -->
+<!-- @if pass=member -->
+<!-- @include partials/pass.html shape=card level=yes -->
+<!-- @endif -->
+<!-- @if pass=ticket -->
+<!-- @include partials/pass.html shape=ticket -->
+<!-- @endif -->
+<!-- @if how=cards -->
+<!-- @include partials/how-it-works.html layout=cards -->
+<!-- @endif -->
+<!-- @if intro=wordmark -->
+      <canvas class="mist mist--hero" aria-hidden="true"></canvas>
+<!-- @endif -->
+      <div class="hero-content">
+        <div class="hero-message">
+<!-- @if intro=none -->
+          <h1 class="hero-title" id="hero-title"><span>By order of the fans</span><span class="hero-title-accent">Claim your pass</span></h1>
+<!-- @endif -->
+          <p class="hero-copy">Your Place In The Peaky Blinders Universe. Build Your Profile, Earn XP For Showing Up, Level Up, And Unlock Rewards Money Can’t Buy.</p>
+        </div>
+        <div class="hero-actions">
+<!-- @if links=site -->
+          <a class="button button--gold" href="sign-in.html">Claim Your Pass</a>
+<!-- @endif -->
+<!-- @if links!=site -->
+          <a class="button button--gold" href="https://www.figma.com/design/FOwb95XrFxk2WpXM3Gi9DR/Game-Square?node-id=19-507" target="_blank" rel="noopener">Claim Your Pass</a>
+<!-- @endif -->
+          <p>Takes under a minute <span aria-hidden="true">·</span> No payment details, ever</p>
+        </div>
+      </div>
+<!-- @if loader=yes -->
+      <div class="loader" role="status">
+        <span class="loader-track" aria-hidden="true"></span>
+        <span>Loading…</span>
+      </div>
+<!-- @endif -->
+    </section>
+  </div>
+<!-- @if track=yes -->
+  </div>
+<!-- @endif -->

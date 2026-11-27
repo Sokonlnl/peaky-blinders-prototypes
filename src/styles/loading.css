@@ -1,0 +1,114 @@
+/*
+  Loading version: the title holds the screen with a progress line while fonts
+  and images load, then everything else eases in around it.
+  <html data-loading> is set in the markup and removed by src/features/loading-intro.js.
+*/
+
+:root { scrollbar-gutter: stable; }
+:root[data-loading] { overflow-y: hidden; }
+
+.intro--loading {
+  --intro-ease: cubic-bezier(.32, 0, .24, 1);
+}
+
+.intro--loading .stage {
+  --wordmark-opacity: .1;
+  --pass-opacity: 1;
+  --pass-rise: 0svh;
+  --pass-scale: .85;
+}
+
+.intro--loading .wordmark { transition: opacity 610ms var(--intro-ease); }
+.intro--loading .header { transition: opacity 460ms var(--intro-ease) 25ms, transform 510ms var(--intro-ease) 25ms; }
+.intro--loading .hero-content { transition: opacity 490ms var(--intro-ease) 65ms, transform 545ms var(--intro-ease) 65ms; }
+.intro--loading .pass-space { transition: opacity 555ms var(--intro-ease) 30ms, transform 585ms var(--intro-ease) 30ms; }
+
+.intro--loading :is(.stars, .amber-halo, .star-toggle, .mist) {
+  transition: opacity 520ms var(--intro-ease) 55ms;
+}
+
+.loader {
+  position: absolute;
+  bottom: clamp(28px, 8svh, 92px);
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  width: clamp(122px, 13.4cqw, 176px);
+  color: #c4ae94;
+  font: 650 .68rem / 1.15 var(--font-ui);
+  letter-spacing: .17em;
+  text-transform: uppercase;
+  transform: translateX(-50%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 145ms ease-out, visibility 0s 145ms;
+}
+
+.loader-track {
+  width: 100%;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #f4d49730;
+}
+
+.loader-track::after {
+  display: block;
+  width: 48%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #bd791f00, #e7ad5b 44%, #fff1c4 64%, #c6852c00);
+  transform: translateX(-55%);
+  animation: loader-sweep 850ms cubic-bezier(.35, .1, .42, .9) infinite paused;
+  content: "";
+}
+
+@keyframes loader-sweep {
+  from { transform: translateX(-55%); }
+  to { transform: translateX(210%); }
+}
+
+/* While loading */
+
+:root[data-loading] .loader {
+  opacity: 1;
+  visibility: visible;
+  transition: none;
+}
+
+:root[data-loading] .loader-track::after { animation-play-state: running; }
+
+:root[data-loading] .intro--loading .stage {
+  --wordmark-opacity: 1;
+  --pass-opacity: 0;
+  --pass-rise: 1.6svh;
+  --pass-scale: .84;
+}
+
+:root[data-loading] .intro--loading .header { transform: translateY(-12px); }
+:root[data-loading] .intro--loading .hero-content { transform: translateY(14px); }
+
+:root[data-loading] .intro--loading :is(.header, .hero-content, .pass-space, .star-toggle) {
+  opacity: 0;
+  visibility: hidden;
+}
+
+:root[data-loading] .intro--loading :is(.stars, .backdrop, .wordmark-ink, .mist) { opacity: 0; }
+:root[data-loading] .intro--loading .how { visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro--loading :is(.wordmark, .header, .hero-content, .pass-space, .stars, .amber-halo, .star-toggle, .mist) {
+    transition: opacity 210ms ease-out;
+  }
+  .loader-track::after {
+    animation: none;
+    transform: translateX(55%);
+  }
+  :root[data-loading] .intro--loading :is(.header, .hero-content) { transform: none; }
+  :root[data-loading] .intro--loading .stage {
+    --pass-rise: 0svh;
+    --pass-scale: .85;
+  }
+}

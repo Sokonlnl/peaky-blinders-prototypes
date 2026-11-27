@@ -1,0 +1,24 @@
+/* Display faces from the brand kit. Geist and Manrope come from @fontsource. */
+@font-face {
+  font-family: "DaVinci";
+  src: url("../assets/fonts/davinci-light.woff2") format("woff2");
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alycidon Condensed";
+  src: url("../assets/fonts/alycidon-condensed.otf") format("opentype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roman Wood Type";
+  src: url("../assets/fonts/roman-wood-type.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+  ascent-override: 86%;
+  descent-override: 14%;
+  line-gap-override: 0%;
+}

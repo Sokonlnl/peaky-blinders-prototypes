@@ -1,0 +1,230 @@
+/*
+  Sign-in, TV style: the same screen as tv.html with one card in the middle,
+  styled like the How it works cards. Two steps on one page: the sign-in options,
+  then the email form (#email). Script: src/features/sign-in.js.
+*/
+
+/* The screen sits in the page and grows if the card ever needs more room. */
+.tv-auth .stage {
+  position: relative;
+  top: auto;
+  display: grid;
+  place-items: center;
+  height: auto;
+  min-height: var(--tv-height);
+  aspect-ratio: auto;
+  margin: var(--tv-inset) auto;
+  padding: max(calc(var(--tv-height) * .13), 96px) 20px max(calc(var(--tv-height) * .09), 48px);
+}
+
+.tv-auth .header-shell { position: absolute; }
+.tv-auth .brand { width: clamp(118px, calc(192 * var(--px)), 192px); }
+
+.auth {
+  position: relative;
+  z-index: 4;
+  width: min(100%, 440px);
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(28px, 4vw, 40px) clamp(22px, 3.4vw, 36px) clamp(24px, 3.4vw, 32px);
+  border: 1px solid #bf905966;
+  border-radius: 17px;
+  background: linear-gradient(155deg, #352218f0, #19110ef2 54%, #100c0af5);
+  box-shadow: 0 26px 64px #000b, inset 0 0 0 2px #f7c18a0c;
+  text-shadow: 0 2px 9px #0008;
+}
+
+/* A sepia slice of the photo across the top, as on the How it works cards. */
+.auth::before {
+  position: absolute;
+  inset: 0 0 52%;
+  z-index: -1;
+  background: var(--auth-photo) 50% 16% / cover no-repeat;
+  filter: grayscale(1) sepia(.4);
+  mask-image: linear-gradient(#000b, #0006 45%, transparent 95%);
+  opacity: .36;
+  content: "";
+}
+
+.auth-step:not([hidden]) { animation: auth-in 320ms cubic-bezier(.2, .7, .2, 1) both; }
+
+@keyframes auth-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.auth-eyebrow {
+  margin: 0;
+  color: #e4a16fd9;
+  font: 650 .68rem / 1.2 var(--font-ui);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.auth-title {
+  margin: 12px 0 12px;
+  color: #fae5c8;
+  font: 400 clamp(2rem, 3.1vw, 2.65rem) / .98 var(--font-heading);
+  letter-spacing: .025em;
+  word-spacing: .14em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.auth-title:focus { outline: none; }
+
+.auth-copy {
+  margin: 0 0 26px;
+  color: #d4c5b5;
+  font-size: .95rem;
+  line-height: 1.5;
+}
+
+/* Options */
+
+.auth-options {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.auth-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 18px;
+  border: 1px solid #bf905952;
+  border-radius: 12px;
+  background: #0d0907d9;
+  color: #f3e2cc;
+  font: 560 .95rem / 1 var(--font-body);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.auth-option:hover {
+  border-color: #e2b06fa6;
+  background: #1b130ee6;
+}
+
+.auth-option svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.auth-note,
+.auth-switch {
+  margin: 22px 0 0;
+  color: #a39587;
+  font-size: .8rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+:is(.auth-note, .auth-switch) a {
+  color: #e9bd80;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Email form */
+
+.auth-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: -8px 0 18px -6px;
+  padding: 6px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #c9b8a6;
+  font: 600 .8rem / 1 var(--font-ui);
+  cursor: pointer;
+}
+
+.auth-back:hover { color: #fff0d1; }
+.auth-back span { font-size: 1.2rem; }
+
+.auth-form {
+  display: grid;
+  gap: 16px;
+  margin-top: 26px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.field label {
+  color: #e8d6c0;
+  font: 600 .78rem / 1.2 var(--font-ui);
+  letter-spacing: .06em;
+}
+
+.field input {
+  width: 100%;
+  height: 52px;
+  padding: 0 15px;
+  border: 1px solid #bf905952;
+  border-radius: 12px;
+  background: #0b0807eb;
+  color: #fff4e6;
+  font: 400 1rem var(--font-body);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.field input:focus {
+  border-color: #e9bd80;
+  outline: none;
+  box-shadow: 0 0 0 3px #e9bd8029;
+}
+
+.field input[aria-invalid="true"] { border-color: #e07a5f; }
+
+.field-error {
+  margin: 0;
+  color: #f2937a;
+  font-size: .8rem;
+}
+
+.field-error:empty { display: none; }
+
+.auth-submit {
+  width: 100%;
+  min-height: 54px;
+  margin-top: 8px;
+  border-radius: 12px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.auth-status {
+  margin: 16px 0 0;
+  color: #e9bd80;
+  font-size: .82rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.auth-status:empty { display: none; }
+
+@media (max-width: 700px) {
+  .tv-auth .stage { padding-inline: 16px; }
+  .tv-auth .brand { width: 26cqw; max-width: 9rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-step:not([hidden]) { animation: none; }
+  .auth-option,
+  .field input { transition: none; }
+}
