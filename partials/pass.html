@@ -1,0 +1,32 @@
+      <div class="pass-space<!-- @if shape=ticket --> pass-space--ticket<!-- @endif -->" tabindex="0" role="group" aria-label="Peaky Blinders membership pass. Use the arrow keys to tilt it and Escape to reset.">
+        <div class="pass">
+<!-- @if shape=ticket -->
+          <svg class="ticket-outline" viewBox="0 0 1000 480" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <path id="ticket-silhouette" d="M28 44C296 105 692 84 969 17Q997 10 997 38V137C963 137 936 158 936 188C936 217 963 238 997 238V359Q997 380 976 386C700 468 340 499 25 441Q3 437 3 415V314C39 320 68 299 68 269C68 239 41 217 3 212V66Q3 39 28 44Z"/>
+              <clipPath id="ticket-clip" clipPathUnits="objectBoundingBox">
+                <use href="#ticket-silhouette" transform="scale(.001 .0020833333)"/>
+              </clipPath>
+            </defs>
+            <use class="ticket-rim" href="#ticket-silhouette" fill="none" vector-effect="non-scaling-stroke"/>
+            <path class="ticket-perforation" d="M776 73Q784 251 775 410" fill="none" vector-effect="non-scaling-stroke"/>
+          </svg>
+<!-- @endif -->
+          <div class="pass-edge" aria-hidden="true"></div>
+          <div class="pass-face">
+            <div class="pass-metal" aria-hidden="true"></div>
+            <div class="pass-sheen" aria-hidden="true"></div>
+            <div class="pass-grain" aria-hidden="true"></div>
+            <div class="pass-type">Membership Pass</div>
+            <div class="pass-name">Edward<br>Beardsall</div>
+<!-- @if level=yes -->
+            <div class="pass-level">
+              <span class="pass-medal" aria-hidden="true">1</span>
+              <span class="pass-rank"><span class="visually-hidden">Level 1, </span>Punter</span>
+            </div>
+<!-- @endif -->
+            <div class="pass-number">No. PB-048213<!-- @if level=yes --><span class="pass-joined"> <span aria-hidden="true">·</span> Joined 12 Oct 2026</span><!-- @endif --></div>
+            <img class="pass-logo" src="/src/assets/logo.svg" width="193" height="55" alt="">
+          </div>
+        </div>
+      </div>

@@ -1,0 +1,159 @@
+/*
+  Wordmark intro: a full-screen PEAKY BLINDERS title that hands over to the pass.
+  Used by the loading, scroll, cursor and TV versions.
+
+  Scripts drive four variables on .stage:
+    --wordmark-opacity  title strength
+    --pass-opacity      pass visibility (also warms the amber halo)
+    --pass-rise         how far below its resting place the pass sits
+    --pass-scale        pass size
+*/
+
+.intro .stage {
+  height: 100svh;
+  min-height: 0;
+  aspect-ratio: auto;
+}
+
+.intro .hero {
+  height: 100%;
+  min-height: 0;
+}
+
+.intro .header { grid-template-columns: 1fr 1fr; }
+.intro .brand { display: none; }
+.intro .nav { justify-self: start; }
+
+.intro .backdrop { opacity: .33; }
+.intro .amber-halo { opacity: calc(var(--pass-opacity, 0) * .46); }
+
+.intro .stars {
+  inset: 19.85% auto auto 4.55%;
+  width: 91.2%;
+  height: 64.8%;
+}
+
+/* The title is masked to the letterforms. Inside the mask: neutral grey, the
+   smoke-revealed photo (ink), the bright lettering blended over it, then grain. */
+.wordmark {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  width: min(72cqw, 96svh);
+  aspect-ratio: 998.523 / 750.844;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  isolation: isolate;
+  background: #808080;
+  opacity: var(--wordmark-opacity, 1);
+  mask: url("../assets/wordmark.svg") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.wordmark-ink,
+.wordmark-face,
+.wordmark-grain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.wordmark-ink { opacity: .36; }
+.wordmark-face { mix-blend-mode: overlay; }
+
+.wordmark-grain {
+  mix-blend-mode: hard-light;
+  opacity: .3;
+}
+
+/* Cursor version: the title is only a ghost until the smoke uncovers it. */
+.intro--cursor .wordmark { opacity: .05; }
+
+.intro .pass-space {
+  top: 45.4%;
+  width: min(60.8cqw, 82svh);
+  aspect-ratio: 850 / 483;
+  transform: translate(-50%, calc(-50% + var(--pass-rise, 5svh))) scale(var(--pass-scale, .78));
+  opacity: var(--pass-opacity, 0);
+}
+
+/* Scroll-driven versions mark the pass visible once it starts to appear. */
+:is(.intro--scroll, .tv) .pass-space:not([data-visible]) { visibility: hidden; }
+
+.intro :is(.pass-edge, .pass-face) { border-radius: 4cqw; }
+.intro .pass-type { font-size: 1.72cqw; }
+.intro .pass-name { font-size: 10.45cqw; }
+.intro .pass-logo { width: 18.65cqw; }
+.intro .pass-number {
+  padding: 1.15cqw 2.45cqw;
+  font-size: 1.54cqw;
+}
+
+.intro .hero-content {
+  position: absolute;
+  inset: auto 0 3.28svh;
+  z-index: 4;
+  row-gap: clamp(14px, 2.6svh, 32px);
+  padding: 0;
+}
+
+.intro .hero-copy {
+  width: min(max(36.1cqw, 385px), 592px);
+  font-size: clamp(12px, 1.097cqw, 18px);
+}
+
+.intro .hero-actions .button {
+  width: clamp(152px, 12.68cqw, 208px);
+  min-height: clamp(44px, 5.25svh, 64px);
+}
+
+.intro .how {
+  position: relative;
+  z-index: 2;
+}
+
+/* Scroll versions: the stage pins while the page scrolls through the hand-over. */
+.intro--scroll .intro-track { min-height: calc(100svh + clamp(460px, 86svh, 840px)); }
+
+.intro--scroll .stage {
+  position: sticky;
+  top: 0;
+}
+
+/* Ground mist: one simulation drawn into two canvases. The hero copy rides with
+   the stage; the page copy stays pinned to the viewport once the stage has gone. */
+.mist {
+  display: block;
+  inset-inline: 0;
+  bottom: 0;
+  height: 23svh;
+  opacity: .5;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, transparent, #0009 38%, #000 76%);
+}
+
+.mist--hero {
+  position: absolute;
+  z-index: 3;
+  width: 100%;
+  transform: translateY(var(--mist-offset, 0px));
+}
+
+.mist--page {
+  position: fixed;
+  z-index: 1;
+  width: min(100%, 1641px);
+  margin-inline: auto;
+  clip-path: inset(var(--mist-inset, 100%) 0 0);
+}
+
+@media (max-width: 700px) {
+  .intro .header-actions { grid-column: 2; }
+  .wordmark { width: min(96cqw, 89svh); }
+  .intro .pass-space { width: min(90cqw, 82svh); }
+  .intro .hero-copy {
+    width: 84cqw;
+    font-size: clamp(13px, 3.1cqw, 16px);
+  }
+}

@@ -1,0 +1,103 @@
+.catalogue {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 70% 55% at 18% -6%, #3a2417 0%, transparent 62%),
+    radial-gradient(ellipse 50% 40% at 92% 110%, #24150c 0%, transparent 70%),
+    #0d0a08;
+  color: #f6e7d4;
+}
+
+.catalogue main {
+  width: min(calc(100% - 40px), 960px);
+  margin: auto;
+  padding: clamp(48px, 10vh, 104px) 0 64px;
+}
+
+.catalogue-header { margin-bottom: clamp(28px, 5vh, 48px); }
+
+.catalogue-header img {
+  display: block;
+  width: 150px;
+  height: auto;
+  margin-bottom: 36px;
+}
+
+.catalogue-header h1 {
+  margin: 0;
+  font: 400 clamp(48px, 8vw, 92px) / .9 var(--font-poster);
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  background: linear-gradient(180deg, #a85d40 3%, #c68858 43%, #ffdb9d 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.catalogue-header p {
+  max-width: 34rem;
+  margin: 18px 0 0;
+  color: #cdb9a3;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.versions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.versions a {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  height: 100%;
+  min-height: 132px;
+  padding: 20px 44px 22px 20px;
+  border: 1px solid #5a412e;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #241910, #18110c);
+  transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+
+.versions a::after {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  color: #f0bd83;
+  font-size: 1.1rem;
+  content: "↗";
+}
+
+.versions a:hover,
+.versions a:focus-visible {
+  border-color: #f2bd75;
+  background: linear-gradient(160deg, #35231a, #20160f);
+  transform: translateY(-2px);
+}
+
+.versions-index {
+  color: #b98d63;
+  font: 650 .72rem / 1 var(--font-ui);
+  letter-spacing: .16em;
+}
+
+.versions strong {
+  font: 300 1.9rem / 1 var(--font-script);
+  letter-spacing: -.02em;
+}
+
+.versions span:last-child {
+  color: #d5c0a9;
+  font-size: .9rem;
+  line-height: 1.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .versions a { transition: none; }
+  .versions a:hover { transform: none; }
+}

@@ -1,0 +1,4 @@
+/* Styles for catalogue.html, in cascade order. One file per page keeps the order fixed in the build. */
+@import "../fonts.css";
+@import "../base.css";
+@import "../catalogue.css";

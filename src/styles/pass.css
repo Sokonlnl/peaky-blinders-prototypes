@@ -1,0 +1,193 @@
+/*
+  The gold membership pass. .pass-space is a container, so inside the card
+  1cqw is 1% of the card's width and the type scales with the card.
+*/
+
+.pass-space {
+  position: absolute;
+  top: calc(220 * var(--px));
+  left: 50%;
+  z-index: 2;
+  width: calc(765 * var(--px));
+  aspect-ratio: 765 / 432;
+  transform: translateX(-50%) scale(.85);
+  perspective: calc(1559 * var(--px));
+  perspective-origin: 50% 38%;
+  border-radius: calc(33 * var(--px));
+  outline-offset: 15px;
+  touch-action: pan-y;
+  container-type: inline-size;
+}
+
+.pass {
+  --rotate-x: 13deg;
+  --rotate-y: 0deg;
+  --rotate-z: 1.1deg;
+  --lift: 0px;
+  --beam-angle: 128deg;
+  --beam-position: 64%;
+  --shine: .91;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform:
+    translateY(var(--lift))
+    rotateX(var(--rotate-x))
+    rotateY(calc(var(--rotate-y) + var(--pass-yaw, 0deg)))
+    rotateZ(calc(var(--rotate-z) + var(--pass-angle, 0deg)));
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.pass-edge,
+.pass-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 4.8cqw;
+  backface-visibility: hidden;
+}
+
+/* A darker copper slab behind the face gives the card visible thickness. */
+.pass-edge {
+  transform: translateZ(-7px) translateY(3px);
+  background: linear-gradient(144deg, #4e2119, #7e4c36 43%, #d39a63 69%, #502c21);
+  box-shadow: 0 18px 43px #2910068f;
+}
+
+.pass-face {
+  overflow: hidden;
+  border: 1px solid #f3d4ac63;
+  background: #a65536;
+  box-shadow: inset 0 1px 1px #fff5d85c, inset 0 -1px 0 #faedb260;
+}
+
+.pass-metal,
+.pass-sheen,
+.pass-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pass-metal {
+  background:
+    radial-gradient(ellipse 78% 90% at 94% -8%, #98593100 10%, #813f2900 31%, #4c1e146c 82%),
+    linear-gradient(116deg, #511e18bc, #a5482347 35%, #e88948a8 62%, #e2a26168 80%),
+    linear-gradient(171deg, #391b18 2%, #6a271b 27%, #a45636 55%, #d58950 75%, #ffe3a0 100%);
+}
+
+/* The light beam moves with the tilt: see src/features/pass.js. */
+.pass-sheen {
+  inset: -2%;
+  opacity: var(--shine);
+  background: linear-gradient(var(--beam-angle),
+    transparent calc(var(--beam-position) - 22%),
+    #f49b4a20 calc(var(--beam-position) - 13%),
+    #ffc47657 calc(var(--beam-position) - 7%),
+    #ffe2a095 calc(var(--beam-position) - 2%),
+    #fff1c9a7 calc(var(--beam-position) + 1%),
+    #ffc17867 calc(var(--beam-position) + 6%),
+    #f0984e23 calc(var(--beam-position) + 13%),
+    transparent calc(var(--beam-position) + 20%));
+  filter: blur(clamp(7px, 2.25cqw, 18px));
+  mix-blend-mode: screen;
+}
+
+/* Brushed-metal streaks plus fine grain, both from SVG turbulence. */
+.pass-grain {
+  opacity: .29;
+  mix-blend-mode: soft-light;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='384' height='162'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.018 .46' numOctaves='2' seed='19' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)' opacity='.82'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='145' height='145'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.91' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.35'/%3E%3C/svg%3E");
+}
+
+.pass-type,
+.pass-name,
+.pass-number,
+.pass-logo {
+  position: absolute;
+  z-index: 1;
+}
+
+.pass-type {
+  top: 8%;
+  left: 6.2%;
+  color: #e4a16fa3;
+  font: 650 1.95cqw / 1.2 var(--font-ui);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.pass-name {
+  top: 16%;
+  left: 6%;
+  color: #fff4e8;
+  font: 300 13.8cqw / .815 var(--font-script);
+  letter-spacing: -.044em;
+  text-shadow: 0 1px 1px #632d1a25;
+}
+
+.pass-number {
+  bottom: 9.2%;
+  left: 6%;
+  padding: 1.27cqw 2.42cqw;
+  border: 1px solid #85432679;
+  border-radius: 999px;
+  background: #8f4b2f19;
+  color: #fff0d2;
+  font: 650 1.84cqw / 1.2 var(--font-ui);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.pass-logo {
+  right: 3.5%;
+  bottom: 7.2%;
+  display: block;
+  width: 18.7cqw;
+  height: auto;
+  opacity: .94;
+}
+
+/* Level medal and rank, top right (TV version). */
+.pass-level {
+  position: absolute;
+  top: 6.5%;
+  right: 5.2%;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 1.2cqw;
+}
+
+.pass-medal {
+  display: grid;
+  place-items: center;
+  width: 8.4cqw;
+  aspect-ratio: 1;
+  padding-top: .5cqw;
+  border: 1px solid #6e321b8c;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #fff4cf, #f3c780 30%, #c47c45 68%, #7d3f23);
+  box-shadow: inset 0 -.3cqw .5cqw #5a2a1480, inset 0 .15cqw .2cqw #fffa, 0 .5cqw 1.4cqw #3a160873;
+  color: #3a1d0e;
+  font: 400 4.4cqw / 1 var(--font-poster);
+}
+
+.pass-rank {
+  color: #fff0d2;
+  font: 650 1.5cqw / 1.2 var(--font-ui);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.pass-joined { color: #f6dcbbb8; }
+
+@media (max-width: 700px) {
+  .pass-space {
+    top: 27cqw;
+    width: 77cqw;
+    perspective: 175cqw;
+  }
+}
