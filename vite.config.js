@@ -4,7 +4,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = dirname(fileURLToPath(import.meta.url));
-const pages = ["index", "emphasis", "hero", "ticket", "loading", "scroll", "cursor", "tv"];
+const pages = ["index", "emphasis", "hero", "ticket", "loading", "scroll", "cursor", "tv", "sign-in"];
 
 const includePattern = /<!--\s*@include\s+(\S+)((?:\s+[\w-]+=[\w-]+)*)\s*-->/g;
 const conditionPattern = /<!--\s*@if\s+([\w-]+)(!?=)([\w-]+)\s*-->([\s\S]*?)<!--\s*@endif\s*-->/g;
