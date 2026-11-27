@@ -23,6 +23,7 @@ export function initTv({ stage, header, pass, photo }) {
   const panelFlow = panelWindow.querySelector(".tv-panel-flow");
   const levels = initLevelRoute(panelFlow.querySelector(".levels"), stage.querySelector(".tv-levels-ink"));
   const cta = stage.querySelector(".hero-content");
+  const actions = cta.querySelector(".hero-actions");
   const heroCopy = cta.querySelector(".hero-copy");
   const space = stage.querySelector(".pass-space");
   const link = document.querySelector("[data-how-link]");
@@ -33,6 +34,8 @@ export function initTv({ stage, header, pass, photo }) {
   const panelLinks = [...header.querySelectorAll('a[href="#levels"], a[href="#venues"]')];
   let introDistance = 1;
   let panelHeight = 0;
+  let stepsHeight = 0;
+  let stepsOverflow = 0;
   let panelTravel = 0;
   let current = 0;
   let open = false;
@@ -51,11 +54,16 @@ export function initTv({ stage, header, pass, photo }) {
   // The cards and panels share the space between the fixed header and CTA.
   function measure() {
     const screen = stage.getBoundingClientRect();
+    const ctaTop = cta.getBoundingClientRect().top;
     const top = Math.ceil(header.getBoundingClientRect().bottom - screen.top) + 10;
-    const bottom = Math.ceil(screen.bottom - cta.getBoundingClientRect().top) + 14;
+    const bottom = Math.ceil(screen.bottom - ctaTop) + 14;
     stage.style.setProperty("--steps-top", `${top}px`);
     stage.style.setProperty("--steps-bottom", `${bottom}px`);
+    // The cards can use the space vacated by the intro copy above the fixed button.
+    const extra = Math.max(0, Math.floor(actions.getBoundingClientRect().top - ctaTop) - 4);
+    section.style.setProperty("--how-room", `${extra}px`);
     panelHeight = panelWindow.clientHeight;
+    stepsHeight = section.offsetHeight;
     levels.measure(panelHeight, panelWindow.offsetTop);
     panelTravel = Math.max(panelHeight, panelFlow.offsetHeight - panelHeight);
     track.style.setProperty("--tv-panel-travel", `${panelTravel}px`);
@@ -108,6 +116,9 @@ export function initTv({ stage, header, pass, photo }) {
     setPassPresence(space, passOpacity > PASS_VISIBLE_AT ? passOpacity : 0, pass);
 
     const travel = clamp(displayedScroll - introDistance, 0, panelTravel);
+    stepsOverflow = Math.max(0, stepsHeight - panelHeight - travel);
+    panelWindow.toggleAttribute("data-steps-overflow", stepsOverflow > 0);
+    panelWindow.style.setProperty("--steps-overflow", `${stepsOverflow}px`);
     stage.toggleAttribute("data-show-panels", heading > 0);
     section.style.setProperty("--steps-opacity", heading.toFixed(3));
     panelFlow.style.setProperty("--tv-panel-y", `${-travel}px`);
@@ -121,7 +132,7 @@ export function initTv({ stage, header, pass, photo }) {
       card.style.setProperty("--step-travel", (1 - entry).toFixed(3));
       card.style.setProperty("--step-parallax", `${parallax.toFixed(1)}px`);
     });
-    setOpen(heading > .25 && travel < panelHeight - 12);
+    setOpen(heading > .25 && travel < stepsHeight - 12);
   }
 
   function goTo(top, behavior = reducedMotion.matches ? "instant" : "smooth") {
@@ -157,8 +168,9 @@ export function initTv({ stage, header, pass, photo }) {
   panelWindow.addEventListener("focusin", ({ target }) => {
     const windowBounds = panelWindow.getBoundingClientRect();
     const bounds = target.getBoundingClientRect();
+    const bottom = windowBounds.bottom + stepsOverflow;
     if (bounds.top < windowBounds.top + 12) goTo(displayedScroll + bounds.top - windowBounds.top - 12, "instant");
-    else if (bounds.bottom > windowBounds.bottom - 12) goTo(displayedScroll + bounds.bottom - windowBounds.bottom + 12, "instant");
+    else if (bounds.bottom > bottom - 12) goTo(displayedScroll + bounds.bottom - bottom + 12, "instant");
   });
   for (const button of section.querySelectorAll("[data-step]")) {
     button.addEventListener("click", () => select(current + Number(button.dataset.step)));

@@ -214,13 +214,6 @@
   opacity: .64;
 }
 
-.partners-sample {
-  margin: clamp(16px, 2vw, 24px) 0 0;
-  color: #a09387;
-  font: 500 .75rem / 1.3 var(--font-ui);
-  text-align: center;
-}
-
 /* Footer */
 
 .site-footer {
