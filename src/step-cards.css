@@ -1,0 +1,281 @@
+.step-cards-view {
+  --tv-side: clamp(7px, 1.3vw, 26px);
+  --tv-inset: clamp(8px, 1.9dvh, 22px);
+  --tv-width: calc(100% - 2 * var(--tv-side));
+  --tv-height: calc(100dvh - 2 * var(--tv-inset));
+  --tv-outline: inset(0 round 5% / 7%);
+  background: #000;
+}
+
+@supports (clip-path: shape(from 0 0, line to 100% 100%, close)) {
+  .step-cards-view {
+    --tv-outline: shape(from 4.5% 4%,
+      curve to 95.5% 4% with 26% -.9% / 74% -.9%,
+      curve to 97% 6.5% with 96.4% 4.2% / 96.8% 5.2%,
+      curve to 97% 93.5% with 100.8% 30% / 100.8% 70%,
+      curve to 95.5% 96% with 96.8% 94.8% / 96.4% 95.8%,
+      curve to 4.5% 96% with 74% 100.9% / 26% 100.9%,
+      curve to 3% 93.5% with 3.6% 95.8% / 3.2% 94.8%,
+      curve to 3% 6.5% with -.8% 70% / -.8% 30%,
+      curve to 4.5% 4% with 3.2% 5.2% / 3.6% 4.2%, close);
+  }
+}
+
+.step-cards-view .intro-track {
+  height: calc(100dvh + clamp(320px, 60svh, 600px) + clamp(340px, 64svh, 590px));
+}
+
+.step-cards-view .intro-track::before {
+  position: fixed;
+  inset: calc(var(--tv-inset) - 1px) 0 auto;
+  width: calc(var(--tv-width) + 2px);
+  height: calc(var(--tv-height) + 2px);
+  margin-inline: auto;
+  clip-path: var(--tv-outline);
+  background: #343434;
+  pointer-events: none;
+  content: "";
+}
+
+.step-cards-view .stage {
+  position: fixed;
+  inset: var(--tv-inset) 0 auto;
+  width: var(--tv-width);
+  height: var(--tv-height);
+  clip-path: var(--tv-outline);
+  background: #030303;
+  --intro-card-opacity: 0;
+  --intro-card-rise: 0px;
+  --intro-card-scale: .85;
+}
+
+.step-cards-view .intro-wordmark {
+  --title-space: calc(var(--tv-height) - var(--steps-top, 70px) - var(--steps-bottom, 155px));
+  top: calc(var(--steps-top, 70px) + var(--title-space) / 2);
+  max-width: calc(max(0px, var(--title-space)) * 1.3299);
+  opacity: var(--intro-title-opacity, 1);
+}
+
+.step-cards-view .stage::before,
+.step-cards-view .stage::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+}
+
+.step-cards-view .stage::before {
+  inset: -12px;
+  z-index: 5;
+  background-image: var(--tv-grain, none);
+  opacity: .06;
+  animation: tv-static 780ms steps(1) infinite;
+}
+
+.step-cards-view .stage::after {
+  inset: 0;
+  z-index: 6;
+  background:
+    radial-gradient(ellipse, transparent 60%, #0004 84%, #000c 112%),
+    linear-gradient(90deg, #000 0%, transparent 5%, transparent 95%, #000 100%),
+    linear-gradient(#000 0%, transparent 6%, transparent 94%, #000 100%);
+}
+
+@keyframes tv-static {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-6px, 7px); }
+  40% { transform: translate(8px, -5px); }
+  60% { transform: translate(-9px, -7px); }
+  80% { transform: translate(4px, 9px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step-cards-view .stage::before { animation: none; }
+}
+
+.step-cards-view .header-shell {
+  top: calc(var(--tv-inset) + var(--tv-height) * .029);
+  width: var(--tv-width);
+}
+
+.step-cards-view .header { padding-inline: max(14px, 5cqw); }
+.step-cards-view .header-shell::before { opacity: 0; }
+
+.step-cards-view .ground-mist { height: calc(var(--tv-height) * .23); }
+.step-cards-view .ground-mist--page { bottom: var(--tv-inset); width: var(--tv-width); }
+
+.step-cards-view .mode-control { display: none; }
+
+.how-toggle {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #c7c7c7;
+  font: 600 clamp(.72rem, .85cqw, .875rem) "Manrope", Arial, sans-serif;
+  cursor: pointer;
+  pointer-events: auto;
+  white-space: nowrap;
+  text-underline-offset: .4em;
+}
+
+.how-toggle:hover,
+.how-toggle[aria-expanded="true"] { color: #fff0d1; }
+.how-toggle[aria-expanded="true"] { text-decoration: underline; }
+
+.step-cards-view .how-it-works--cards {
+  position: absolute;
+  inset: var(--steps-top, 70px) 0 var(--steps-bottom, 155px);
+  display: grid;
+  align-content: center;
+  gap: clamp(12px, 3.8dvh, 38px);
+  width: 100%;
+  padding: 0;
+  overflow: visible;
+  container-type: size;
+  background: radial-gradient(ellipse closest-side, #24140ac9, transparent 95%);
+  visibility: hidden;
+  opacity: var(--steps-opacity, 0);
+}
+
+.stage[data-show-steps] .how-it-works--cards { visibility: visible; }
+
+.how-it-works--cards #how-title {
+  position: static;
+  margin: 0;
+  color: #f6e4cd;
+}
+
+.how-it-works--cards .steps-track {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2.8cqw, 44px);
+  width: min(88%, 1070px);
+  margin-inline: auto;
+  padding: 0;
+}
+
+.how-it-works--cards .how-step {
+  display: grid;
+  place-items: stretch;
+  justify-content: stretch;
+  --step-height: clamp(170px, calc(100cqh - 88px), 364px);
+  min-height: var(--step-height);
+  container-type: inline-size;
+}
+
+.how-it-works--cards .how-step:first-child { --card-tilt: -4deg; --card-y: -5px; --photo-x: 7%; --enter-x: -38px; }
+.how-it-works--cards .how-step:nth-child(2) { --card-tilt: 1.7deg; --card-y: 12px; --photo-x: 49%; --enter-x: 0px; }
+.how-it-works--cards .how-step:last-child { --card-tilt: 4deg; --card-y: -5px; --photo-x: 83%; --enter-x: 38px; }
+
+.how-it-works--cards .step-copy {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  width: 100%;
+  padding: clamp(17px, 7cqw, 26px);
+  border: 1px solid #bf905966;
+  border-radius: 17px;
+  background: linear-gradient(155deg, #352218, #19110e 54%, #100c0a 100%);
+  box-shadow: 0 20px 40px #0008, inset 0 0 0 2px #f7c18a0c;
+  text-shadow: 0 2px 9px #0008;
+  opacity: var(--step-opacity, 0);
+  transform: translate(calc(var(--enter-x) * var(--step-travel, 1)),
+    calc(var(--card-y) + 56px * var(--step-travel, 1))) rotate(var(--card-tilt));
+}
+
+.how-it-works--cards .step-copy::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 24%;
+  background: var(--step-photo) var(--photo-x) 3% / 275% auto no-repeat;
+  filter: grayscale(1) sepia(.4);
+  mask-image: linear-gradient(#000c 0%, #000 24%, #000a 48%, transparent 92%);
+  opacity: .49;
+  content: "";
+}
+
+.how-it-works--cards .step-copy h3 {
+  margin: 0 0 12px;
+  color: #fae5c8;
+  font-size: clamp(1.37rem, 10.4cqw, 2.56rem);
+  line-height: .98;
+}
+
+.how-it-works--cards .step-copy p {
+  min-height: 4.5em;
+  color: #d4c5b5;
+  font-size: clamp(.875rem, 4.7cqw, 1rem);
+  line-height: 1.5;
+}
+
+.steps-controls { display: none; }
+
+@media (max-width: 800px) {
+  .step-cards-view .how-it-works--cards { gap: clamp(10px, 2.6dvh, 20px); }
+
+  .how-it-works--cards .steps-track {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(82%, 345px);
+  }
+
+  .how-it-works--cards .how-step {
+    --step-height: clamp(148px, calc(100cqh - 98px), 338px);
+    --card-y: 0px;
+    --enter-x: 0px;
+    grid-area: 1 / 1;
+  }
+
+  .how-it-works--cards .how-step:not([data-current]) { visibility: hidden; }
+  .how-it-works--cards .step-copy p { min-height: 0; }
+
+  .steps-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .85rem;
+    color: #e5c4a3;
+  }
+
+  .steps-controls button {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0 0 2px;
+    border: 1px solid #a975466e;
+    border-radius: 50%;
+    background: #24160f;
+    color: #f6dbb8;
+    font: 1.4rem / 1 "Geist", Arial, sans-serif;
+    cursor: pointer;
+  }
+
+  .steps-controls button:hover { background: #492b1b; }
+  .steps-count { font-size: .75rem; font-variant-numeric: tabular-nums; }
+}
+
+@media (max-width: 700px) {
+  .step-cards-view .nav { display: flex; }
+  .step-cards-view .nav a { display: none; }
+  .how-toggle { min-height: 38px; }
+  .step-cards-view .hero-content { bottom: calc(57px + env(safe-area-inset-bottom)); row-gap: clamp(8px, 1.7dvh, 14px); }
+}
+
+@media (max-height: 690px) {
+  .how-it-works--cards .step-copy { padding: clamp(12px, 5cqw, 18px); }
+  .how-it-works--cards .step-copy h3 { margin-bottom: 8px; font-size: clamp(1.26rem, 8.8cqw, 1.92rem); }
+  .how-it-works--cards .step-copy p { line-height: 1.34; }
+}
+
+@media (min-width: 801px) and (max-height: 530px) {
+  .step-cards-view .hero-content { row-gap: 8px; bottom: 12px; }
+  .how-it-works--cards .how-step { min-height: clamp(126px, calc(100cqh - 57px), 232px); }
+  .how-it-works--cards .how-step:nth-child(2) { --card-y: 7px; }
+  .how-it-works--cards .step-copy { padding-block: 9px; }
+  .how-it-works--cards .step-copy h3 { margin-bottom: 6px; font-size: clamp(1.2rem, 7cqw, 1.65rem); }
+  .how-it-works--cards .step-copy p { min-height: 0; font-size: .79rem; }
+}
+

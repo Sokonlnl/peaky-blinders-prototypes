@@ -1,0 +1,100 @@
+
+.card-space {
+  top: 15.18cqw;
+  height: 20.6cqw;
+}
+.card { --card-angle: -17deg; }
+.card-edge,
+.card-face {
+  border: 0;
+  border-radius: 0;
+  clip-path: url(#ticket-clip);
+}
+.card-edge {
+  background: linear-gradient(150deg, #aa7d3d, #8d622b);
+}
+.card-face {
+  background: #d4ae66;
+  box-shadow: inset 0 1px 3px #fff1c754, inset 0 -2px 3px #9b6e3c2e;
+}
+.card-metal {
+  background: linear-gradient(126deg, #bb9349 0%, #d5b06a 39%, #e7c583 72%, #d8b36a 100%);
+}
+.card-sheen {
+  background: linear-gradient(var(--beam-angle),
+    transparent calc(var(--beam-position) - 27%),
+    #fff0c81a calc(var(--beam-position) - 14%),
+    #fff0c74a var(--beam-position),
+    #fff1c51f calc(var(--beam-position) + 12%),
+    transparent calc(var(--beam-position) + 25%));
+  filter: blur(clamp(9px, 1.3cqw, 22px));
+}
+.card-grain {
+  display: none;
+}
+.ticket-outline {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  backface-visibility: hidden;
+}
+.ticket-rim {
+  stroke: #fff0c791;
+  stroke-width: 1.2;
+}
+.ticket-perforation {
+  stroke: #634012a8;
+  stroke-width: 1.1;
+  stroke-dasharray: 2 5;
+  stroke-linecap: round;
+}
+.card-type {
+  top: 18%;
+  left: 10.2%;
+  color: #523511;
+}
+.card-name {
+  top: 30%;
+  left: 10%;
+  font-size: 5.5cqw;
+  color: #2b1d0d;
+  text-shadow: 0 1px #ffe8a742;
+}
+.card-number {
+  bottom: 13%;
+  left: 10.2%;
+  border-color: #7650187d;
+  background: #6b46180d;
+  color: #482e0d;
+}
+.card-logo {
+  top: 47%;
+  left: 86.4%;
+  right: auto;
+  bottom: auto;
+  width: 14.4cqw;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  filter: brightness(0);
+  opacity: .83;
+}
+
+@media (max-width: 700px) {
+  .card-space {
+    top: 29.75cqw;
+    height: 35.2cqw;
+  }
+  .card-edge,
+  .card-face {
+    border-radius: 0;
+  }
+  .card-name {
+    font-size: 9cqw;
+  }
+  .card-logo {
+    width: 24.7cqw;
+  }
+}

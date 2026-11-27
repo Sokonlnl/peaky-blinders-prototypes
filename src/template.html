@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Peaky Blinders — Membership Pass Prototype</title>
+<!--__INTRO_BOOT__-->  <style>/*__STYLE__*//*__TICKET_STYLE__*//*__HOW_STYLE__*//*__INTRO_STYLE__*//*__LOADING_STYLE__*//*__STEP_CARDS_STYLE__*/</style>
+</head>
+<body__BODY_ATTRIBUTES__>
+  <div class="header-shell">
+    <header class="header">
+      <a class="brand" href="#stage" aria-label="Peaky Blinders home"><img data-logo width="193" height="55" alt="Peaky Blinders · Join the Family"></a>
+      <nav class="nav" aria-label="Main navigation">
+<!--__HOW_NAV__-->        <a href="https://www.figma.com/design/FOwb95XrFxk2WpXM3Gi9DR/Game-Square?node-id=20-63" target="_blank" rel="noopener">Levels</a>
+        <a href="https://www.figma.com/design/FOwb95XrFxk2WpXM3Gi9DR/Game-Square?node-id=20-76" target="_blank" rel="noopener">Venues</a>
+      </nav>
+      <div class="header-actions">
+        <a class="button button--quiet" href="https://www.figma.com/design/FOwb95XrFxk2WpXM3Gi9DR/Game-Square?node-id=19-384" target="_blank" rel="noopener">Sign in</a>
+        <a class="button button--gold" href="https://www.figma.com/design/FOwb95XrFxk2WpXM3Gi9DR/Game-Square?node-id=19-507" target="_blank" rel="noopener">Claim Your Pass</a>
+      </div>
+    </header>
+  </div>
+
+  <main>
+<!--__INTRO_OPEN__-->  <div class="stage" id="stage">
+    <div class="atmosphere" aria-hidden="true">
+      <canvas class="city" id="city"></canvas>
+      <div class="amber-halo"></div>
+<!--__INTRO_STARS__-->      <svg class="stars" id="stars" viewBox="0 0 1641 1219" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <radialGradient id="star-halo">
+            <stop offset="0" stop-color="#ffd393" stop-opacity=".67"/>
+            <stop offset=".35" stop-color="#f8c37f" stop-opacity=".30"/>
+            <stop offset="1" stop-color="#ffca80" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <g class="stars-near"></g>
+        <g class="stars-middle"></g>
+        <g class="stars-far"></g>
+      </svg>
+    </div>
+
+    <section class="hero" aria-labelledby="hero-title">
+<!--__INTRO_WORDMARK__-->      <div class="card-space" id="card-space" tabindex="0" role="group" aria-label="Peaky Blinders membership pass. Use the arrow keys to tilt, Escape to reset.">
+        <div class="card" id="card">
+<!--__TICKET_SHAPE__-->          <div class="card-edge" aria-hidden="true"></div>
+          <div class="card-face">
+            <div class="card-metal" aria-hidden="true"></div>
+            <div class="card-sheen" aria-hidden="true"></div>
+            <div class="card-grain" aria-hidden="true"></div>
+            <div class="card-type">Membership Pass</div>
+            <div class="card-name">Edward<br>Beardsall</div>
+            <div class="card-number">No. PB-048213</div>
+            <img class="card-logo" data-logo width="193" height="55" alt="">
+          </div>
+        </div>
+      </div>
+
+<!--__HOW_IN_HERO__--><!--__GROUND_HERO__-->      <div class="hero-content">
+        <div class="hero-message">
+<!--__HERO_HEADING__-->          <p class="hero-copy">Your Place In The Peaky Blinders Universe. Build Your Profile, Earn XP For Showing Up, Level Up, And Unlock Rewards Money Can’t Buy.</p>
+        </div>
+
+        <div class="hero-actions">
+          <a class="button button--gold" href="https://www.figma.com/design/FOwb95XrFxk2WpXM3Gi9DR/Game-Square?node-id=19-507" target="_blank" rel="noopener">Claim Your Pass</a>
+          <p>Takes under a minute <span aria-hidden="true">·</span> No payment details, ever</p>
+        </div>
+      </div>
+<!--__LOADING_INDICATOR__-->    </section>
+  </div>
+<!--__INTRO_CLOSE__-->
+
+<!--__HOW_AFTER_HERO__-->  </main>
+
+<!--__GROUND_PAGE__-->  <aside class="mode-control" aria-label="Настройки прототипа" lang="ru">
+    <span>Звёзды</span>
+    <div class="mode-options" role="group" aria-label="Движение звёзд">
+      <button type="button" data-mode="still" aria-pressed="true">Статика</button>
+      <button type="button" data-mode="drift" aria-pressed="false">Дрейф</button>
+    </div>
+  </aside>
+
+  <script type="application/json" id="star-data">__STARS__</script>
+  <script>
+    const assets = { city: "__CITY__", smoke: "__SMOKE__", logo: "__LOGO__"__BACKDROP_CONFIG__ };
+    /*__SCRIPT__*/
+    /*__HOW_SCRIPT__*/
+    /*__INTRO_PHOTO__*/
+    /*__INTRO_SCRIPT__*/
+    /*__GROUND_SCRIPT__*/
+  </script>
+<!--__LOADING_SCRIPT__-->
+</body>
+</html>
