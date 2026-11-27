@@ -98,7 +98,7 @@ export function initTv({ stage, header, pass, photo }) {
 
     heroCopy.style.opacity = copyOpacity;
     heroCopy.style.visibility = copyOpacity === 0 ? "hidden" : "";
-    stage.style.setProperty("--wordmark-opacity", lerp(1, .05, titleFade).toFixed(3));
+    stage.style.setProperty("--wordmark-opacity", lerp(1, .06, titleFade).toFixed(3));
     stage.style.setProperty("--pass-opacity", passOpacity.toFixed(3));
     stage.style.setProperty("--pass-rise", `${instant ? 0 : (32 * (1 - passIn) - 24 * passOut).toFixed(1)}px`);
     stage.style.setProperty("--pass-scale", (instant ? .85 : lerp(.78, .85, passIn) - .06 * passOut).toFixed(3));
