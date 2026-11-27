@@ -5,6 +5,7 @@ import { setPassPresence } from "./intros.js";
 
 // Share of the scroll track spent on title → pass; the rest is pass → cards.
 const PASS_AT = .52;
+const PASS_VISIBLE_AT = .15;
 const STEP_PARALLAX = [8, 18, 28];
 const SCROLL_FOLLOW_MS = 42;
 
@@ -20,6 +21,7 @@ export function initTv({ stage, header, pass, photo }) {
   const panelWindow = stage.querySelector(".tv-panel-window");
   const panelFlow = panelWindow.querySelector(".tv-panel-flow");
   const cta = stage.querySelector(".hero-content");
+  const heroCopy = cta.querySelector(".hero-copy");
   const space = stage.querySelector(".pass-space");
   const link = document.querySelector("[data-how-link]");
   const cards = [...section.querySelectorAll(".how-step")];
@@ -92,12 +94,15 @@ export function initTv({ stage, header, pass, photo }) {
     const passOut = instant ? cardsDone : smoothstep(.03, .34, outro);
     const heading = instant ? cardsDone : smoothstep(.18, .42, outro);
     const passOpacity = passIn * (1 - passOut);
+    const copyOpacity = 1 - smoothstep(PASS_VISIBLE_AT, 1, passIn);
 
+    heroCopy.style.opacity = copyOpacity;
+    heroCopy.style.visibility = copyOpacity === 0 ? "hidden" : "";
     stage.style.setProperty("--wordmark-opacity", lerp(1, .05, titleFade).toFixed(3));
     stage.style.setProperty("--pass-opacity", passOpacity.toFixed(3));
     stage.style.setProperty("--pass-rise", `${instant ? 0 : (32 * (1 - passIn) - 24 * passOut).toFixed(1)}px`);
     stage.style.setProperty("--pass-scale", (instant ? .85 : lerp(.78, .85, passIn) - .06 * passOut).toFixed(3));
-    setPassPresence(space, passOpacity > .15 ? passOpacity : 0, pass);
+    setPassPresence(space, passOpacity > PASS_VISIBLE_AT ? passOpacity : 0, pass);
 
     const travel = clamp(displayedScroll - introDistance, 0, panelTravel);
     stage.toggleAttribute("data-show-panels", heading > 0);
