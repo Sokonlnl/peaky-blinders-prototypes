@@ -2,6 +2,7 @@ import { clamp, follow, lerp, smoothstep } from "../lib/math.js";
 import { frameLoop, reducedMotion } from "../lib/dom.js";
 import { initFilmGrain } from "./film-grain.js";
 import { setPassPresence } from "./intros.js";
+import { initLevelRoute } from "./level-route.js";
 
 // Share of the scroll track spent on title → pass; the rest is pass → cards.
 const PASS_AT = .52;
@@ -12,7 +13,7 @@ const SCROLL_FOLLOW_MS = 42;
 /**
  * TV version. Scrolling plays one sequence on the pinned screen:
  * title dims → pass rises in → pass lifts away → How it works cards fan in.
- * The cards, levels and partners then travel through the screen above the fixed footer.
+ * The cards scroll up, the level route pins in place, then partners scroll in.
  * "How it works" in the header jumps between the pass and the cards.
  */
 export function initTv({ stage, header, pass, photo }) {
@@ -20,6 +21,7 @@ export function initTv({ stage, header, pass, photo }) {
   const section = stage.querySelector(".how--cards");
   const panelWindow = stage.querySelector(".tv-panel-window");
   const panelFlow = panelWindow.querySelector(".tv-panel-flow");
+  const levels = initLevelRoute(panelFlow.querySelector(".levels"));
   const cta = stage.querySelector(".hero-content");
   const heroCopy = cta.querySelector(".hero-copy");
   const space = stage.querySelector(".pass-space");
@@ -54,6 +56,7 @@ export function initTv({ stage, header, pass, photo }) {
     stage.style.setProperty("--steps-top", `${top}px`);
     stage.style.setProperty("--steps-bottom", `${bottom}px`);
     panelHeight = panelWindow.clientHeight;
+    levels.measure(panelHeight);
     panelTravel = Math.max(panelHeight, panelFlow.offsetHeight - panelHeight);
     track.style.setProperty("--tv-panel-travel", `${panelTravel}px`);
     introDistance = Math.max(1, track.offsetHeight - document.documentElement.clientHeight - panelTravel);
@@ -108,6 +111,7 @@ export function initTv({ stage, header, pass, photo }) {
     stage.toggleAttribute("data-show-panels", heading > 0);
     section.style.setProperty("--steps-opacity", heading.toFixed(3));
     panelFlow.style.setProperty("--tv-panel-y", `${-travel}px`);
+    levels.render(travel, instant);
     const drift = 1 - clamp(outro, 0, 1);
     cards.forEach((card, index) => {
       const start = .23 + (narrow.matches ? 0 : index * .105);
@@ -169,7 +173,7 @@ export function initTv({ stage, header, pass, photo }) {
     measure();
     loop.request();
   });
-  for (const element of [header, stage, cta, panelWindow, panelFlow]) resize.observe(element);
+  for (const element of [header, stage, cta, panelWindow, panelFlow, levels.route]) resize.observe(element);
 
   select(0);
   measure();
