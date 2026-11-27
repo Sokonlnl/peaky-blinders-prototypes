@@ -36,15 +36,12 @@
 <!-- @if pass=ticket -->
 <!-- @include partials/pass.html shape=ticket -->
 <!-- @endif -->
-<!-- @if how=cards -->
-<!-- @include partials/how-it-works.html layout=cards -->
-<!-- @endif -->
 <!-- @if sections=inside -->
-      <div class="tv-panel-window" inert>
+      <div class="tv-panel-window">
         <div class="tv-panel-flow">
+<!-- @include partials/how-it-works.html layout=cards -->
 <!-- @include partials/levels.html -->
 <!-- @include partials/partners.html -->
-<!-- @include partials/footer.html -->
         </div>
       </div>
 <!-- @endif -->
@@ -75,6 +72,9 @@
       </div>
 <!-- @endif -->
     </section>
+<!-- @if sections=inside -->
+<!-- @include partials/footer.html -->
+<!-- @endif -->
   </div>
 <!-- @if track=yes -->
   </div>

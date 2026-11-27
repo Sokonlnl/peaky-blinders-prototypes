@@ -36,6 +36,7 @@
   --pass-opacity: 0;
   --pass-rise: 0px;
   --pass-scale: .85;
+  --tv-footer-bottom: max(calc(var(--tv-height) * .075), 22px, env(safe-area-inset-bottom));
   position: relative;
   margin-top: var(--tv-inset);
   width: var(--tv-width);
@@ -110,8 +111,27 @@
   backdrop-filter: blur(8px);
 }
 
-/* Footer lifted clear of the dark edge at the bottom of the screen. */
-.tv .hero-content { bottom: max(calc(var(--tv-height) * .075), 3.28svh); }
+/* Legal links share the bottom edge with the CTA caption. */
+.tv .hero-content { bottom: var(--tv-footer-bottom); }
+
+.tv .site-footer {
+  position: absolute;
+  z-index: 4;
+  inset-inline: max(14px, 5cqw);
+  bottom: var(--tv-footer-bottom);
+  display: grid;
+  grid-template-columns: 1fr max(250px, 39%) 1fr;
+  align-items: end;
+  column-gap: 16px;
+  pointer-events: none;
+}
+
+.tv .footer-links {
+  grid-column: 3;
+  justify-content: flex-end;
+}
+
+.tv .footer-links a { pointer-events: auto; }
 
 .tv .hero-actions p {
   color: #c9bfb4;
@@ -133,6 +153,7 @@
   z-index: 2;
   overflow: clip;
   visibility: hidden;
+  container-type: size;
   mask-image: linear-gradient(transparent, #000 12px, #000 calc(100% - 12px), transparent);
 }
 
@@ -141,7 +162,7 @@
 .tv-panel-flow {
   position: relative;
   display: flow-root;
-  transform: translateY(var(--tv-panel-y, 100vh));
+  transform: translateY(var(--tv-panel-y, 0px));
   padding-bottom: 12px;
 }
 
@@ -154,19 +175,14 @@
 /* Cards */
 
 .tv .how--cards {
-  position: absolute;
-  inset: var(--steps-top, 70px) 0 var(--steps-bottom, 155px);
   display: grid;
   align-content: center;
-  width: 100%;
+  height: 100cqh;
   padding: 0;
   overflow: visible;
   opacity: var(--steps-opacity, 0);
-  visibility: hidden;
   container-type: size;
 }
-
-.stage[data-show-steps] .how--cards { visibility: visible; }
 
 .how--cards .how-steps {
   --row-up: min(calc(79 * var(--px)), 10cqh, 79px);
@@ -175,7 +191,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(12px, calc(24 * var(--px)), 24px);
-  width: min(82%, 1345px);
+  width: min(88%, 1345px);
   margin-inline: auto;
   padding: var(--row-up) 0 var(--row-down);
 }
@@ -304,6 +320,22 @@
   .how-count { font-size: .75rem; font-variant-numeric: tabular-nums; }
 }
 
+@media (max-width: 620px) {
+  .tv .stage { --tv-footer-bottom: max(32px, env(safe-area-inset-bottom)); }
+  .tv .hero-content { bottom: calc(var(--tv-footer-bottom) + 39px); }
+  .tv .site-footer {
+    inset-inline: max(24px, 7cqw);
+    grid-template-columns: 1fr auto;
+    font-size: .65rem;
+  }
+  .tv .footer-links {
+    display: grid;
+    grid-column: 2;
+    grid-template-columns: repeat(2, max-content);
+    text-align: right;
+  }
+}
+
 @media (max-width: 700px) {
   .tv .nav { display: flex; }
   .tv .nav a:not([data-how-link]) { display: none; }
@@ -313,7 +345,6 @@
     min-height: 38px;
   }
   .tv .hero-content {
-    bottom: calc(57px + env(safe-area-inset-bottom));
     row-gap: clamp(8px, 1.7dvh, 14px);
   }
 }
@@ -327,9 +358,39 @@
   .how--cards .step p { line-height: 1.34; }
 }
 
+@media (max-width: 800px) and (max-height: 530px) {
+  .tv .header { padding-block: min(3.6dvh, 18px) 6px; }
+  .tv .header .button,
+  .tv .nav a[data-how-link] { min-height: 28px; }
+  .tv .hero-content { row-gap: 7px; }
+  .tv .hero-actions .button { min-height: 36px; }
+  .tv .hero-actions p { margin-top: 5px; }
+
+  .tv-panel-window {
+    inset-block: calc(var(--steps-top, 70px) - 4px) calc(var(--steps-bottom, 155px) - 8px);
+    mask-image: linear-gradient(transparent, #000 5px, #000 calc(100% - 5px), transparent);
+  }
+  .tv .how--cards { gap: 6px; }
+  .how--cards .how-steps { width: min(88%, 420px); }
+  .how--cards .how-step {
+    --step-height: clamp(80px, calc(100cqh - 54px), 170px);
+    min-height: var(--step-height);
+  }
+  .how--cards .step { padding: 7px 12px; }
+  .how--cards .step h3 {
+    margin-bottom: 5px;
+    font-size: clamp(1.05rem, 6cqw, 1.25rem);
+  }
+  .how--cards .step p {
+    font-size: .75rem;
+    line-height: 1.15;
+  }
+  .how-controls button { width: 28px; height: 28px; }
+}
+
 @media (min-width: 801px) and (max-height: 530px) {
+  .tv .stage { --tv-footer-bottom: max(19px, env(safe-area-inset-bottom)); }
   .tv .hero-content {
-    bottom: 12px;
     row-gap: 8px;
   }
   .how--cards .how-steps { --row-up: 6cqh; --row-down: 7cqh; }

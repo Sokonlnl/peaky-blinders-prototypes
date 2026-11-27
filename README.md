@@ -12,7 +12,7 @@ npm run build    # static site in dist/
 
 | Page | What it does |
 | --- | --- |
-| `index.html`, `tv.html` | Fixed CRT screen with film grain. The title, pass, How it works cards, levels, partners and footer move through the screen between the fixed menu and CTA. |
+| `index.html`, `tv.html` | Fixed CRT screen with film grain. How it works, levels and partners scroll inside the screen after the title and pass intro. The menu, CTA and footer stay in place. |
 | `sign-in.html` | Sign-in for the TV version, on the same screen: the four sign-in options, then the email form (`#email`). Nothing is sent; actions show a prototype note |
 
 The earlier designs are in the [archive branch](https://github.com/Sokonlnl/peaky-blinders-prototypes/tree/archive/other-prototypes).

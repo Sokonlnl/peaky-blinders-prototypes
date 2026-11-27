@@ -10,7 +10,7 @@ const STEP_PARALLAX = [8, 18, 28];
 /**
  * TV version. Scrolling plays one sequence on the pinned screen:
  * title dims → pass rises in → pass lifts away → How it works cards fan in.
- * Levels, partners and the footer then travel through the same screen.
+ * The cards, levels and partners then travel through the screen above the fixed footer.
  * "How it works" in the header jumps between the pass and the cards.
  */
 export function initTv({ stage, header, pass, photo }) {
@@ -18,7 +18,7 @@ export function initTv({ stage, header, pass, photo }) {
   const section = stage.querySelector(".how--cards");
   const panelWindow = stage.querySelector(".tv-panel-window");
   const panelFlow = panelWindow.querySelector(".tv-panel-flow");
-  const footer = stage.querySelector(".hero-content");
+  const cta = stage.querySelector(".hero-content");
   const space = stage.querySelector(".pass-space");
   const link = document.querySelector("[data-how-link]");
   const cards = [...section.querySelectorAll(".how-step")];
@@ -45,11 +45,11 @@ export function initTv({ stage, header, pass, photo }) {
   function measure() {
     const screen = stage.getBoundingClientRect();
     const top = Math.ceil(header.getBoundingClientRect().bottom - screen.top) + 10;
-    const bottom = Math.ceil(screen.bottom - footer.getBoundingClientRect().top) + 14;
+    const bottom = Math.ceil(screen.bottom - cta.getBoundingClientRect().top) + 14;
     stage.style.setProperty("--steps-top", `${top}px`);
     stage.style.setProperty("--steps-bottom", `${bottom}px`);
     panelHeight = panelWindow.clientHeight;
-    panelTravel = Math.max(panelHeight, panelFlow.offsetHeight);
+    panelTravel = Math.max(panelHeight, panelFlow.offsetHeight - panelHeight);
     track.style.setProperty("--tv-panel-travel", `${panelTravel}px`);
     introDistance = Math.max(1, track.offsetHeight - document.documentElement.clientHeight - panelTravel);
   }
@@ -83,17 +83,11 @@ export function initTv({ stage, header, pass, photo }) {
     stage.style.setProperty("--pass-scale", (instant ? .85 : lerp(.78, .85, passIn) - .06 * passOut).toFixed(3));
     setPassPresence(space, passOpacity > .15 ? passOpacity : 0, pass);
 
-    const past = scrollY - introDistance;
-    const fadeDistance = Math.max(1, Math.min(panelHeight * .7, 230));
-    const departure = instant ? Number(past > 0) : smoothstep(0, fadeDistance, past);
-    const stepsOpacity = heading * (1 - departure);
-    stage.toggleAttribute("data-show-steps", stepsOpacity > 0);
-    section.style.setProperty("--steps-opacity", stepsOpacity.toFixed(3));
-    stage.toggleAttribute("data-show-panels", past > 0);
-    panelWindow.inert = past <= 0;
-    const panelY = panelHeight - clamp(past, 0, panelTravel);
-    panelFlow.style.setProperty("--tv-panel-y", `${panelY}px`);
-    const drift = 1 - clamp(outro, 0, 1) - departure * .32;
+    const travel = clamp(scrollY - introDistance, 0, panelTravel);
+    stage.toggleAttribute("data-show-panels", heading > 0);
+    section.style.setProperty("--steps-opacity", heading.toFixed(3));
+    panelFlow.style.setProperty("--tv-panel-y", `${-travel}px`);
+    const drift = 1 - clamp(outro, 0, 1);
     cards.forEach((card, index) => {
       const start = .23 + (narrow.matches ? 0 : index * .105);
       const entry = instant ? cardsDone : smoothstep(start, start + .36, outro);
@@ -102,7 +96,7 @@ export function initTv({ stage, header, pass, photo }) {
       card.style.setProperty("--step-travel", (1 - entry).toFixed(3));
       card.style.setProperty("--step-parallax", `${parallax.toFixed(1)}px`);
     });
-    setOpen(stepsOpacity > .25);
+    setOpen(heading > .25 && travel < panelHeight - 12);
   }
 
   function goTo(top, behavior = reducedMotion.matches ? "instant" : "smooth") {
@@ -111,7 +105,7 @@ export function initTv({ stage, header, pass, photo }) {
 
   function panelPosition(id) {
     const target = document.getElementById(id);
-    return introDistance + Math.min(panelHeight + target.offsetTop, panelTravel);
+    return introDistance + Math.min(target.offsetTop, panelTravel);
   }
 
   function scrollToHash() {
@@ -153,7 +147,7 @@ export function initTv({ stage, header, pass, photo }) {
     measure();
     loop.request();
   });
-  for (const element of [header, stage, footer, panelFlow]) resize.observe(element);
+  for (const element of [header, stage, cta, panelWindow, panelFlow]) resize.observe(element);
 
   select(0);
   measure();

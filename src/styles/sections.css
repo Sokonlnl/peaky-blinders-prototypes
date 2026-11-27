@@ -12,13 +12,6 @@
   white-space: nowrap;
 }
 
-:is(.levels, .site-footer) {
-  --gutter: clamp(20px, 5.4vw, 88px);
-  width: min(100%, 1290px);
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-}
-
 .section-head {
   display: grid;
   justify-items: center;
@@ -50,65 +43,87 @@
   font-weight: 600;
 }
 
-/* Levels: a row of six cards, linked by a fine gold thread through the medals. */
+/* Levels: numbered stops on a board-game path. */
 
 .levels {
   padding-block: clamp(72px, 9vw, 140px) clamp(64px, 8vw, 120px);
-  background: radial-gradient(ellipse 55% 42% at 50% 64%, #24140a73, transparent 75%);
+  padding-inline: clamp(12px, 3.4vw, 48px);
+  background: #000;
   scroll-margin-top: 24px;
 }
 
-.levels-list {
+.levels :is(.section-title, .section-copy) { color: #fff; }
+
+.levels-route {
+  --level-marker: 44px;
+  --level-stagger: 32px;
+  --level-dashes: #dcb47a85;
   position: relative;
+  max-width: 1280px;
+  margin-inline: auto;
+}
+
+.levels-path {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 80px;
+  fill: none;
+  stroke: var(--level-dashes);
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+  stroke-dasharray: 2 6;
+  pointer-events: none;
+}
+
+.levels-list {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(10px, 1.15vw, 18px);
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.levels-list::before {
-  position: absolute;
-  inset: 44px 6% auto;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, #d8a96a70 8%, #d8a96a70 92%, transparent);
-  content: "";
 }
 
 .level {
   position: relative;
   display: grid;
   align-content: start;
-  gap: 6px;
-  min-height: 210px;
-  padding: 20px 18px 22px;
-  border: 1px solid #bf905947;
-  border-radius: 15px;
-  background: linear-gradient(160deg, #2b1c14, #16110d 58%, #0f0c0a);
-  box-shadow: 0 16px 34px #0007, inset 0 0 0 2px #f7c18a08;
+  justify-items: center;
+  gap: 13px;
+  padding-inline: 6px;
+  text-align: center;
 }
 
-.level:first-child { border-color: #dcaa6c8f; }
+.level:nth-child(even) { padding-block-start: var(--level-stagger); }
 
 .level-medal {
+  z-index: 1;
   display: grid;
   place-items: center;
-  width: 48px;
+  width: var(--level-marker);
   aspect-ratio: 1;
-  margin-bottom: 14px;
-  padding-top: 3px;
-  border: 1px solid #7a3d2299;
+  padding-top: 2px;
+  border: 1px solid #d8ae76;
   border-radius: 50%;
-  background: radial-gradient(circle at 34% 28%, #fff2c8, #f0c47c 32%, #c27a43 70%, #7a3d22);
-  box-shadow: inset 0 -2px 3px #5a2a1499, inset 0 1px 1px #fff8, 0 4px 12px #0008;
-  color: #2c170b;
-  font: 400 23px / 1 var(--font-poster);
+  background: #090705;
+  color: #f0c588;
+  font: 400 22px / 1 var(--font-poster);
+}
+
+.level:first-child .level-medal {
+  background: #eac285;
+  color: #20160d;
+}
+
+.level-info {
+  display: grid;
+  gap: 6px;
+  max-width: 15ch;
 }
 
 .level-name {
   margin: 0;
-  color: #fae5c8;
+  color: #fff;
   font: 400 clamp(1.4rem, 1.75vw, 1.8rem) / 1 var(--font-heading);
   letter-spacing: .02em;
   text-transform: uppercase;
@@ -123,23 +138,10 @@
 }
 
 .level-perks {
-  margin: 8px 0 0;
-  color: #b4a596;
+  margin: 0;
+  color: #bebebe;
   font-size: .86rem;
   line-height: 1.4;
-}
-
-.level-tag {
-  position: absolute;
-  top: 18px;
-  right: 16px;
-  padding: 4px 9px;
-  border: 1px solid #d8a96a59;
-  border-radius: 999px;
-  color: #e9c491;
-  font: 650 .6rem / 1.2 var(--font-ui);
-  letter-spacing: .12em;
-  text-transform: uppercase;
 }
 
 /* Official partners */
@@ -156,6 +158,7 @@
 }
 
 .partners .section-head { margin: 0; }
+.partners :is(.section-title, .section-copy, .section-copy strong) { color: #fff; }
 
 .partners-list {
   display: grid;
@@ -191,14 +194,8 @@
 /* Footer */
 
 .site-footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 32px;
-  padding-block: 28px max(28px, env(safe-area-inset-bottom));
-  color: #8a7e73;
-  font: 500 .8rem / 1.5 var(--font-ui);
+  color: #b7b7b7;
+  font: 500 .75rem / 1.5 var(--font-ui);
 }
 
 .site-footer p { margin: 0; }
@@ -206,7 +203,7 @@
 .footer-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 22px;
+  gap: 3px clamp(8px, 1.5vw, 22px);
 }
 
 .footer-links a:hover { color: #fff0d1; }
@@ -231,31 +228,49 @@
   }
 }
 
-@media (max-width: 1100px) {
-  .levels-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .levels-list::before { display: none; }
-  .level { min-height: 0; }
-}
-
 @media (max-width: 900px) {
   .partners-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-@media (max-width: 560px) {
-  .levels { scroll-margin-top: 56px; }
-  .levels-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .level { padding: 16px 14px 18px; }
+@media (max-width: 800px) {
+  .levels-route {
+    --level-marker: 40px;
+    --level-row-gap: 18px;
+    max-width: 440px;
+  }
+  .levels-path { display: none; }
+  .levels-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--level-row-gap);
+  }
+
+  .level,
+  .level:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr) var(--level-marker) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(8px, 3vw, 18px);
+    padding: 0;
+  }
+
+  .level:not(:last-child)::before {
+    position: absolute;
+    inset: calc(var(--level-marker) / 2) auto calc(-1 * var(--level-row-gap) - var(--level-marker) / 2) 50%;
+    border-inline-start: 1.5px dashed var(--level-dashes);
+    content: "";
+  }
+
   .level-medal {
-    width: 42px;
-    margin-bottom: 10px;
+    grid-area: 1 / 2;
     font-size: 20px;
   }
-  .level-tag {
-    top: 14px;
-    right: 12px;
+  .level-info {
+    grid-area: 1 / 3;
+    justify-self: start;
+    text-align: left;
   }
-  .site-footer {
-    flex-direction: column;
-    align-items: flex-start;
+  .level:nth-child(even) .level-info {
+    grid-column: 1;
+    justify-self: end;
+    text-align: right;
   }
 }
