@@ -37,6 +37,19 @@
 <!-- @include partials/pass.html shape=ticket -->
 <!-- @endif -->
 <!-- @if sections=inside -->
+      <div class="tv-levels-ink" aria-hidden="true">
+        <svg class="levels-path">
+          <defs>
+            <mask id="levels-progress">
+              <path class="levels-path-reveal" fill="none" stroke="white" stroke-width="9"/>
+            </mask>
+          </defs>
+          <path class="levels-path-ahead"/>
+          <path class="levels-path-done" mask="url(#levels-progress)"/>
+          <circle class="levels-marker" r="5"/>
+          <g class="levels-numbers"></g>
+        </svg>
+      </div>
       <div class="tv-panel-window">
         <div class="tv-panel-flow">
 <!-- @include partials/how-it-works.html layout=cards -->

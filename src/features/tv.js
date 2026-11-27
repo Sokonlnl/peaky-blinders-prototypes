@@ -13,7 +13,7 @@ const SCROLL_FOLLOW_MS = 42;
 /**
  * TV version. Scrolling plays one sequence on the pinned screen:
  * title dims → pass rises in → pass lifts away → How it works cards fan in.
- * The cards scroll up, the level route pins in place, then partners scroll in.
+ * Cards, levels and partners scroll up through the screen.
  * "How it works" in the header jumps between the pass and the cards.
  */
 export function initTv({ stage, header, pass, photo }) {
@@ -21,7 +21,7 @@ export function initTv({ stage, header, pass, photo }) {
   const section = stage.querySelector(".how--cards");
   const panelWindow = stage.querySelector(".tv-panel-window");
   const panelFlow = panelWindow.querySelector(".tv-panel-flow");
-  const levels = initLevelRoute(panelFlow.querySelector(".levels"));
+  const levels = initLevelRoute(panelFlow.querySelector(".levels"), stage.querySelector(".tv-levels-ink"));
   const cta = stage.querySelector(".hero-content");
   const heroCopy = cta.querySelector(".hero-copy");
   const space = stage.querySelector(".pass-space");
@@ -56,7 +56,7 @@ export function initTv({ stage, header, pass, photo }) {
     stage.style.setProperty("--steps-top", `${top}px`);
     stage.style.setProperty("--steps-bottom", `${bottom}px`);
     panelHeight = panelWindow.clientHeight;
-    levels.measure(panelHeight);
+    levels.measure(panelHeight, panelWindow.offsetTop);
     panelTravel = Math.max(panelHeight, panelFlow.offsetHeight - panelHeight);
     track.style.setProperty("--tv-panel-travel", `${panelTravel}px`);
     introDistance = Math.max(1, track.offsetHeight - document.documentElement.clientHeight - panelTravel);
@@ -111,7 +111,7 @@ export function initTv({ stage, header, pass, photo }) {
     stage.toggleAttribute("data-show-panels", heading > 0);
     section.style.setProperty("--steps-opacity", heading.toFixed(3));
     panelFlow.style.setProperty("--tv-panel-y", `${-travel}px`);
-    levels.render(travel, instant);
+    levels.render(travel);
     const drift = 1 - clamp(outro, 0, 1);
     cards.forEach((card, index) => {
       const start = .23 + (narrow.matches ? 0 : index * .105);

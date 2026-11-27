@@ -168,6 +168,62 @@
 
 .tv-panel-flow :is(.section-head, .partner) { animation: none; }
 
+.tv-levels-ink {
+  position: absolute;
+  z-index: 1;
+  inset: var(--steps-top, 70px) 0 0;
+  overflow: clip;
+  pointer-events: none;
+  visibility: hidden;
+  --ink-cut: var(--levels-ink-cut, 0px);
+  mask-image: linear-gradient(transparent var(--ink-cut), #000 calc(var(--ink-cut) + 10px), #000 94%, transparent);
+}
+
+.stage[data-show-panels] .tv-levels-ink { visibility: visible; }
+
+.levels-path {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, var(--levels-ink-y, 100vh));
+}
+
+:is(.levels-path-ahead, .levels-path-done) {
+  fill: none;
+  stroke-width: 2.5px;
+  stroke-linecap: round;
+  stroke-dasharray: 3 7;
+}
+
+.levels-path-ahead { stroke: #ffffff45; }
+.levels-path-done { stroke: #eac285; }
+
+.levels-marker {
+  fill: #f4cf91;
+  stroke: #39291a;
+  stroke-width: 2px;
+}
+
+.levels-node {
+  --node-color: #ffffff65;
+  --node-fill: #141414;
+  --node-text: #ffffffa8;
+}
+
+.levels-node[data-passed] {
+  --node-color: #eac285;
+  --node-fill: #eac285;
+  --node-text: #20160d;
+}
+
+.levels-node circle { fill: var(--node-fill); stroke: var(--node-color); }
+.levels-node text {
+  fill: var(--node-text);
+  font: 400 15px / 1 var(--font-poster);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
 /* Cards */
 
 .tv .how--cards {
