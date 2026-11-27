@@ -1,4 +1,4 @@
-import { clamp, lerp, smoothstep } from "../lib/math.js";
+import { clamp, follow, lerp, smoothstep } from "../lib/math.js";
 import { frameLoop, reducedMotion } from "../lib/dom.js";
 import { initFilmGrain } from "./film-grain.js";
 import { setPassPresence } from "./intros.js";
@@ -6,6 +6,7 @@ import { setPassPresence } from "./intros.js";
 // Share of the scroll track spent on title → pass; the rest is pass → cards.
 const PASS_AT = .52;
 const STEP_PARALLAX = [8, 18, 28];
+const SCROLL_FOLLOW_MS = 42;
 
 /**
  * TV version. Scrolling plays one sequence on the pinned screen:
@@ -31,6 +32,8 @@ export function initTv({ stage, header, pass, photo }) {
   let panelTravel = 0;
   let current = 0;
   let open = false;
+  let displayedScroll = scrollY;
+  let lastScrollFrame;
 
   initFilmGrain(stage, { opacity: .12, size: .8 });
   section.style.setProperty("--step-photo", `url("${photo}")`);
@@ -63,11 +66,24 @@ export function initTv({ stage, header, pass, photo }) {
     link.setAttribute("aria-current", String(open));
   }
 
-  function update() {
-    const progress = clamp(scrollY / introDistance, 0, 1);
+  function update(time) {
+    const instant = reducedMotion.matches;
+    const target = scrollY;
+
+    // Smooth the TV content while the browser handles scroll input and momentum.
+    if (instant || time === undefined || Math.abs(target - displayedScroll) < .5) {
+      displayedScroll = target;
+      lastScrollFrame = undefined;
+    } else {
+      const dt = lastScrollFrame === undefined ? 1000 / 60 : time - lastScrollFrame;
+      displayedScroll = lerp(displayedScroll, target, follow(dt, SCROLL_FOLLOW_MS));
+      lastScrollFrame = time;
+      loop.request();
+    }
+
+    const progress = clamp(displayedScroll / introDistance, 0, 1);
     const intro = progress / PASS_AT;
     const outro = (progress - PASS_AT) / (1 - PASS_AT);
-    const instant = reducedMotion.matches;
     const introDone = Number(intro >= .5);
     const cardsDone = Number(outro >= .42);
 
@@ -83,7 +99,7 @@ export function initTv({ stage, header, pass, photo }) {
     stage.style.setProperty("--pass-scale", (instant ? .85 : lerp(.78, .85, passIn) - .06 * passOut).toFixed(3));
     setPassPresence(space, passOpacity > .15 ? passOpacity : 0, pass);
 
-    const travel = clamp(scrollY - introDistance, 0, panelTravel);
+    const travel = clamp(displayedScroll - introDistance, 0, panelTravel);
     stage.toggleAttribute("data-show-panels", heading > 0);
     section.style.setProperty("--steps-opacity", heading.toFixed(3));
     panelFlow.style.setProperty("--tv-panel-y", `${-travel}px`);
@@ -101,6 +117,7 @@ export function initTv({ stage, header, pass, photo }) {
 
   function goTo(top, behavior = reducedMotion.matches ? "instant" : "smooth") {
     scrollTo({ top, behavior });
+    if (behavior === "instant") update();
   }
 
   function panelPosition(id) {
@@ -131,8 +148,8 @@ export function initTv({ stage, header, pass, photo }) {
   panelWindow.addEventListener("focusin", ({ target }) => {
     const windowBounds = panelWindow.getBoundingClientRect();
     const bounds = target.getBoundingClientRect();
-    if (bounds.top < windowBounds.top + 12) goTo(scrollY + bounds.top - windowBounds.top - 12, "instant");
-    else if (bounds.bottom > windowBounds.bottom - 12) goTo(scrollY + bounds.bottom - windowBounds.bottom + 12, "instant");
+    if (bounds.top < windowBounds.top + 12) goTo(displayedScroll + bounds.top - windowBounds.top - 12, "instant");
+    else if (bounds.bottom > windowBounds.bottom - 12) goTo(displayedScroll + bounds.bottom - windowBounds.bottom + 12, "instant");
   });
   for (const button of section.querySelectorAll("[data-step]")) {
     button.addEventListener("click", () => select(current + Number(button.dataset.step)));
