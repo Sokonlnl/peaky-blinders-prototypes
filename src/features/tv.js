@@ -5,6 +5,7 @@ import { setPassPresence } from "./intros.js";
 
 // Share of the scroll track spent on title → pass; the rest is pass → cards.
 const PASS_AT = .52;
+const STEP_PARALLAX = [8, 18, 28];
 
 /**
  * TV version. Scrolling plays one sequence on the pinned screen:
@@ -79,16 +80,19 @@ export function initTv({ stage, header, pass, photo }) {
 
     stage.toggleAttribute("data-show-steps", heading > 0);
     section.style.setProperty("--steps-opacity", heading.toFixed(3));
+    const past = scrollY - end;
+    const departure = clamp(past / (innerHeight * .45), 0, 1);
+    const drift = 1 - clamp(outro, 0, 1) - departure * .32;
     cards.forEach((card, index) => {
-      // On wide screens the cards arrive one after another, left to right.
       const start = .23 + (narrow.matches ? 0 : index * .105);
       const entry = instant ? cardsDone : smoothstep(start, start + .36, outro);
+      const parallax = instant || narrow.matches ? 0 : STEP_PARALLAX[index] * drift;
       card.style.setProperty("--step-opacity", entry.toFixed(3));
       card.style.setProperty("--step-travel", (1 - entry).toFixed(3));
+      card.style.setProperty("--step-parallax", `${parallax.toFixed(1)}px`);
     });
     // Past the end of the sequence the screen is leaving: the cards close and the
     // header takes its backdrop for the sections below.
-    const past = scrollY - end;
     setOpen(heading > .25 && past < innerHeight * .4);
     header.toggleAttribute("data-past-screen", past > 4);
   }
