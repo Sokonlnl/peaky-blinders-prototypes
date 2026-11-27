@@ -1,7 +1,7 @@
 /*
   TV version: the whole stage sits inside a rounded CRT screen with film grain and
-  vignetting. Scrolling plays title → pass → three How it works cards, then the
-  screen scrolls away and the levels, partners and footer follow on the page.
+  vignetting. The screen stays fixed as the title, pass, cards and landing
+  sections scroll through it.
 */
 
 .tv {
@@ -28,23 +28,26 @@
   }
 }
 
-/* Scroll distance: one screen, plus the title → pass leg, plus the pass → cards leg. */
 .tv .intro-track {
-  height: calc(100dvh + clamp(320px, 60svh, 600px) + clamp(340px, 64svh, 590px));
+  height: calc(100dvh + clamp(320px, 60svh, 600px) + clamp(340px, 64svh, 590px) + var(--tv-panel-travel, 0px));
 }
 
-/* The screen stays put for the whole sequence, then leaves with the end of the track. */
 .tv .stage {
   --pass-opacity: 0;
   --pass-rise: 0px;
   --pass-scale: .85;
-  position: sticky;
-  top: var(--tv-inset);
+  position: relative;
   margin-top: var(--tv-inset);
   width: var(--tv-width);
   height: var(--tv-height);
   background: #030303;
   clip-path: var(--tv-outline);
+}
+
+.tv .intro-track > .stage {
+  position: fixed;
+  inset: var(--tv-inset) 0 auto;
+  margin-top: 0;
 }
 
 .tv .wordmark {
@@ -97,14 +100,7 @@
 
 .tv .header { padding-inline: max(14px, 5cqw); }
 
-/* No bar on the screen itself; once the screen has gone, the header gets the
-   usual dark backdrop, stretched to the top and sides of the window. */
-.tv .header-shell::before {
-  inset: calc(-1 * var(--header-top)) calc(-1 * var(--tv-side)) -1.75rem;
-  opacity: 0;
-}
-
-.tv .header-shell[data-past-screen]::before { opacity: 1; }
+.tv .header-shell::before { opacity: 0; }
 
 /* With no header bar behind it, Sign in sits on the picture, so let it show through. */
 .tv .button--quiet {
@@ -124,12 +120,36 @@
 
 .tv .mist { height: calc(var(--tv-height) * .23); }
 
-/* The mist belongs to the screen and leaves with it; this copy only sets its size. */
+/* The viewport copy sets the mist size. The screen copy is the visible layer. */
 .tv .mist--page {
   bottom: var(--tv-inset);
   width: var(--tv-width);
   visibility: hidden;
 }
+
+.tv-panel-window {
+  position: absolute;
+  inset: var(--steps-top, 70px) clamp(10px, 3.5%, 56px) var(--steps-bottom, 155px);
+  z-index: 2;
+  overflow: clip;
+  visibility: hidden;
+  mask-image: linear-gradient(transparent, #000 12px, #000 calc(100% - 12px), transparent);
+}
+
+.stage[data-show-panels] .tv-panel-window { visibility: visible; }
+
+.tv-panel-flow {
+  position: relative;
+  display: flow-root;
+  transform: translateY(var(--tv-panel-y, 100vh));
+  padding-bottom: 12px;
+}
+
+.tv-panel-flow .levels {
+  padding-block: clamp(36px, 6vw, 90px) clamp(38px, 6vw, 90px);
+}
+
+.tv-panel-flow :is(.section-head, .level, .partner) { animation: none; }
 
 /* Cards */
 
