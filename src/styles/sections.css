@@ -12,7 +12,7 @@
   white-space: nowrap;
 }
 
-:is(.levels, .partners-inner, .site-footer) {
+:is(.levels, .site-footer) {
   --gutter: clamp(20px, 5.4vw, 88px);
   width: min(100%, 1290px);
   margin-inline: auto;
@@ -25,12 +25,6 @@
   gap: 14px;
   margin-bottom: clamp(32px, 4vw, 56px);
   text-align: center;
-}
-
-.section-head--start {
-  justify-items: start;
-  margin-bottom: 0;
-  text-align: left;
 }
 
 .section-title {
@@ -148,26 +142,25 @@
   text-transform: uppercase;
 }
 
-/* Official partners: a darker band, copy on the left and four logo slots. */
+/* Official partners */
 
 .partners {
-  border-block: 1px solid #bf905924;
-  background: linear-gradient(#0d0b09, #110e0b);
   scroll-margin-top: 40px;
 }
 
 .partners-inner {
   display: grid;
-  grid-template-columns: minmax(0, .85fr) minmax(0, 1.4fr);
-  align-items: center;
-  gap: clamp(28px, 4vw, 72px);
+  gap: clamp(28px, 4vw, 60px);
   padding-block: clamp(56px, 7vw, 104px);
+  padding-inline: clamp(14px, 3vw, 48px);
 }
+
+.partners .section-head { margin: 0; }
 
 .partners-list {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(10px, 1.15vw, 18px);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(16px, 3.2vw, 52px);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -176,16 +169,23 @@
 .partner {
   display: grid;
   place-items: center;
-  aspect-ratio: 3 / 2;
-  padding: 8px;
-  border: 1px solid #bf905933;
-  border-radius: 12px;
-  background: #0a0908;
-  color: #6f6256;
-  font: 650 .62rem / 1.2 var(--font-ui);
-  letter-spacing: .16em;
+}
+
+.partner img {
+  display: block;
+  width: 100%;
+  max-width: 176px;
+  height: clamp(38px, 4.6vw, 56px);
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: .64;
+}
+
+.partners-sample {
+  margin: clamp(16px, 2vw, 24px) 0 0;
+  color: #a09387;
+  font: 500 .75rem / 1.3 var(--font-ui);
   text-align: center;
-  text-transform: uppercase;
 }
 
 /* Footer */
@@ -238,13 +238,12 @@
 }
 
 @media (max-width: 900px) {
-  .partners-inner { grid-template-columns: minmax(0, 1fr); }
+  .partners-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (max-width: 560px) {
   .levels { scroll-margin-top: 56px; }
-  .levels-list,
-  .partners-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .levels-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .level { padding: 16px 14px 18px; }
   .level-medal {
     width: 42px;

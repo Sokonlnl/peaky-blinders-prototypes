@@ -47,5 +47,6 @@ Inside the pass, `cqw` is 1% of the card's width.
 
 - DaVinci, Alycidon Condensed and Roman Wood Type are the brand's display faces, copied from the earlier prototype. Check the licences before shipping publicly. Geist and Manrope come from @fontsource.
 - Levels and Venues scroll to their sections. Sign in and Claim your pass open `sign-in.html`.
-- Placeholder content to confirm with the client: the XP needed for each level and what each level unlocks (levels 2 to 6 borrow the rewards from How it works), the four partner logos, the rights holder's name in the footer and the Terms, Privacy, Cookies and Contact links.
+- Placeholder content to confirm with the client: the XP needed for each level and what each level unlocks (levels 2 to 6 borrow the rewards from How it works), the partner venues, the rights holder's name in the footer and the Terms, Privacy, Cookies and Contact links.
+- Example cinema logos from Wikimedia Commons: [Curzon](https://commons.wikimedia.org/wiki/File:Curzon_logo.svg), [Alamo Drafthouse](https://commons.wikimedia.org/wiki/File:Alamo_Drafthouse_Cinema_logo.svg), [Cineworld Group](https://commons.wikimedia.org/wiki/File:CineworldGroupLogo.svg), [Cinemark](https://commons.wikimedia.org/wiki/File:Cinemark_Logo.svg), [AMC Theatres](https://commons.wikimedia.org/wiki/File:AMC_Theatres_logo.svg) and [Cineplex](https://commons.wikimedia.org/wiki/File:Cineplex-Logo.svg).
 - Everything respects `prefers-reduced-motion`: the smoke stops drifting and the scroll sequences snap between states.
